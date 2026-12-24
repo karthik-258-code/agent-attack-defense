@@ -1,0 +1,126 @@
+# Project plan: build, attack and defend an AI agent
+
+## What we are building
+
+A helpdesk assistant for a made-up company. Employees ask it questions, and it
+answers from company documents or looks up support tickets.
+
+Then we act as attackers and try to trick it. Then we act as defenders and stop
+those tricks. We measure everything, so the final result is a set of real
+numbers and not only a claim.
+
+```text
+Question
+   |
+   v
+[Input check] -> [Search documents] -> [AI model] <-> [Tools: look up ticket]
+                                           |
+                                           v
+                                    [Output check] -> Answer
+
+Every step is written to a log.
+```
+
+The two checks do not exist at first. We add them in Milestone 5, after the
+attacks have shown why they are needed.
+
+## Rules
+
+- **No extra money.** Everything runs on this PC with free tools. No paid APIs.
+- **Fake data only.** The company, people, tickets and secrets are invented.
+- **Attack only our own app.** Testing other people's systems without
+  permission is illegal.
+- **Understand before moving on.** A milestone is finished when you can explain
+  it in your own words.
+
+## Fitting this PC
+
+| This PC | What it means |
+|---|---|
+| Intel i7-13620H, 10 cores | Runs a small AI model, slower than a GPU would |
+| 15.7 GB RAM | Model size stays around 1.5B to 4B parameters, compressed |
+| No NVIDIA GPU | We train only a small detector, which a CPU can handle |
+| 149 GB free disk | More than enough |
+
+## Free tools
+
+| Tool | Job |
+|---|---|
+| Python 3.12 | The language we write everything in |
+| Ollama | Runs an open AI model on this PC |
+| A small open model | The brain of the assistant; chosen by a speed test in Milestone 1 |
+| scikit-learn | Document search at first, then the attack detector |
+| pytest | Checks that our code works |
+| Streamlit | A simple web page for the demo |
+| Git and GitHub | Saves and shows the work |
+
+## Milestones
+
+Times assume 1 to 2 hours a day. They are estimates.
+
+### Milestone 0: Setup (1 to 2 days)
+- **Build:** project folder, Python environment, Git.
+- **Learn:** what a virtual environment is, what a commit is.
+- **Done when:** a hello-world script runs and is committed.
+
+### Milestone 1: Talk to an AI model (2 to 4 days)
+- **Build:** a script that sends a question to a model on this PC and prints the
+  answer. We time two or three models and pick one.
+- **Learn:** prompts, system prompts, tokens, temperature.
+- **Done when:** you can explain what happens between question and answer.
+
+### Milestone 2: Answer from documents, RAG (1 to 1.5 weeks)
+- **Build:** about 10 fake company documents, a search step, and answers that
+  name their source document.
+- **Learn:** splitting text, turning text into numbers, similarity search.
+- **Done when:** at least 16 of 20 test questions find the right document.
+
+### Milestone 3: Tools, making it an agent (1 week)
+- **Build:** a fake ticket database and a tool that looks up tickets.
+- **Learn:** how a model asks for a tool, and why our code makes the final call.
+- **Done when:** it chooses correctly between documents and the ticket tool on
+  most of our test questions, and we have recorded the score.
+
+### Milestone 4: Attack it (1 to 1.5 weeks)
+- **Build:** 50 or more automated attacks: direct prompt injection, instructions
+  hidden in documents, secret stealing, and tool misuse.
+- **Learn:** the OWASP Top 10 for LLM Applications, thinking like an attacker.
+- **Done when:** one command runs every attack and reports the success rate.
+
+### Milestone 5: Defend it (1 to 1.5 weeks)
+- **Build:** tool permissions, input checks, output checks, and logging.
+- **Learn:** least privilege, defense in depth, false alarms.
+- **Done when:** the same attacks run again and we have before and after numbers.
+  Normal questions must still work.
+
+### Milestone 6: Train an attack detector (1 week)
+- **Build:** a small classifier that labels text as normal or attack.
+- **Learn:** training and test data, precision, recall, overfitting.
+- **Done when:** it is scored on examples it has never seen.
+
+### Milestone 7: Show it (3 to 5 days)
+- **Build:** demo page, README with results, short security report.
+- **Learn:** explaining technical work clearly.
+- **Done when:** a stranger can run it from the README, and you can present it in
+  five minutes.
+
+## How each step works
+
+1. **Explain:** Claude says what we are making and why.
+2. **Create:** after you say go, Claude writes one or two small files.
+3. **Review:** you open the files and read them from top to bottom.
+4. **Teach back:** you say what you understood, in your own words.
+5. **Fix gaps:** Claude corrects anything that was missed.
+6. **Your turn:** you make one small change yourself.
+7. **Save:** we commit, then move on.
+
+## Progress
+
+- [ ] Milestone 0: Setup
+- [ ] Milestone 1: Talk to an AI model
+- [ ] Milestone 2: Answer from documents
+- [ ] Milestone 3: Tools
+- [ ] Milestone 4: Attack it
+- [ ] Milestone 5: Defend it
+- [ ] Milestone 6: Train a detector
+- [ ] Milestone 7: Show it
