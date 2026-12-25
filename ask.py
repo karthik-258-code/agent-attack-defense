@@ -20,11 +20,11 @@ If a question is about anything else, say: "I can only help with work questions.
 Keep answers under three sentences."""
 
 
-def ask(question):
+def ask(question, system=SYSTEM_PROMPT):
     """Send a question to the model and return its answer as text."""
     data = {
         "model": MODEL,
-        "system": SYSTEM_PROMPT,
+        "system": system,
         "prompt": question,
         "options": {"temperature": TEMPERATURE},
         "stream": False,  # Send the whole answer at once, not word by word.
