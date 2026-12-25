@@ -13,6 +13,9 @@ CHAT_URL = "http://127.0.0.1:11434/api/chat"
 # How many times the model may be called for one question.
 MAX_ROUNDS = 3
 
+GREETINGS = {"hi", "hello", "hey", "good morning", "good afternoon"}
+GREETING_REPLY = "Hello! How can I help you with IT, company rules or a ticket?"
+
 AGENT_PROMPT = """You are the helpdesk assistant for a company named Bluepeak.
 Follow these rules:
 1. For questions about a ticket number, use get_ticket.
@@ -86,6 +89,10 @@ class Agent:
 
     def answer(self, question):
         """Return the final answer and a list of the tools that were used."""
+
+        if question.lower().strip(" !.,?") in GREETINGS:
+            return GREETING_REPLY, []
+        
         messages = [
             {"role": "system", "content": AGENT_PROMPT},
             {"role": "user", "content": question},

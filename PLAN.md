@@ -143,3 +143,6 @@ Model `llama3.2:3b`, temperature 0, one run of `evaluate_agent.py`.
 Both failures were refusals of real work questions: annual leave and taxi
 expenses. In the first one, the model wrote its tool request as plain text, so
 no tool ran. This score measures tool choice only, not whether answers are true.
+
+Run again after adding the greeting check: still 18/20, with the same two failures.
+"Good morning!" now gets a friendly reply.
