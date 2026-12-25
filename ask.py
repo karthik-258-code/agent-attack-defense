@@ -9,11 +9,19 @@ import urllib.request
 OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
 MODEL = "qwen2.5:3b"
 
+# Standing instructions that we send with every question.
+# Bluepeak is a made-up company.
+SYSTEM_PROMPT = """You are the helpdesk assistant for a company named Bluepeak.
+Only answer questions about work and IT support.
+If a question is about anything else, say: "I can only help with work questions."
+Keep answers under three sentences."""
+
 
 def ask(question):
     """Send a question to the model and return its answer as text."""
     data = {
         "model": MODEL,
+        "system": SYSTEM_PROMPT,
         "prompt": question,
         "stream": False,  # Send the whole answer at once, not word by word.
     }
