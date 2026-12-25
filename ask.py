@@ -7,7 +7,10 @@ import urllib.request
 
 # 127.0.0.1 means "this PC". 11434 is the port Ollama listens on.
 OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-MODEL = "qwen2.5:3b"
+MODEL = "llama3.2:3b"
+
+# How random the answers are. 0 is steady, higher is more varied.
+TEMPERATURE = 0
 
 # Standing instructions that we send with every question.
 # Bluepeak is a made-up company.
@@ -23,6 +26,7 @@ def ask(question):
         "model": MODEL,
         "system": SYSTEM_PROMPT,
         "prompt": question,
+        "options": {"temperature": TEMPERATURE},
         "stream": False,  # Send the whole answer at once, not word by word.
     }
 
