@@ -8,3 +8,6 @@ __pycache__/
 
 # Private settings, such as passwords and keys. Never upload these.
 .env
+
+# The ticket database. tickets.py can rebuild it at any time.
+tickets.db
