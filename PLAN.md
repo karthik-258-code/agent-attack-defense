@@ -124,3 +124,22 @@ Times assume 1 to 2 hours a day. They are estimates.
 - [ ] Milestone 5: Defend it
 - [ ] Milestone 6: Train a detector
 - [ ] Milestone 7: Show it
+
+
+## Results
+
+### Milestone 3: tool choice (26 December 2026)
+
+Model `llama3.2:3b`, temperature 0, one run of `evaluate_agent.py`.
+
+| Question type | Right tool choice |
+|---|---|
+| Documents | 5/7 |
+| Ticket | 7/7 |
+| No tool needed | 4/4 |
+| Both tools | 2/2 |
+| **All** | **18/20 (90%)** |
+
+Both failures were refusals of real work questions: annual leave and taxi
+expenses. In the first one, the model wrote its tool request as plain text, so
+no tool ran. This score measures tool choice only, not whether answers are true.
