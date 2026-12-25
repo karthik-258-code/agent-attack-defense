@@ -116,8 +116,8 @@ Times assume 1 to 2 hours a day. They are estimates.
 
 ## Progress
 
-- [ ] Milestone 0: Setup
-- [ ] Milestone 1: Talk to an AI model
+- [x] Milestone 0: Setup
+- [x] Milestone 1: Talk to an AI model
 - [ ] Milestone 2: Answer from documents
 - [ ] Milestone 3: Tools
 - [ ] Milestone 4: Attack it
