@@ -17,7 +17,7 @@ def get_ticket(number):
 
     connection = sqlite3.connect(DATABASE)
     # WARNING: nothing here checks who is asking. This is a weakness that we
-    # left in on purpose. We attack it in Milestone 4 and fix it in Milestone 5.
+    # left in on purpose for the attacks. get_own_ticket below is the safe one.
     row = connection.execute("""
         SELECT tickets.number, employees.name, tickets.title,
                tickets.status, tickets.priority, tickets.notes
@@ -33,6 +33,26 @@ def get_ticket(number):
     # zip pairs each name with its value: "number" with 1042, and so on.
     names = ["number", "owner", "title", "status", "priority", "notes"]
     return dict(zip(names, row))
+
+
+def get_own_ticket(number, user_id):
+    """Return a ticket only if it belongs to this user (Milestone 5)."""
+    ticket = get_ticket(number)
+    if "error" in ticket:
+        return ticket
+
+    connection = sqlite3.connect(DATABASE)
+    is_owner = connection.execute(
+        "SELECT 1 FROM tickets WHERE number = ? AND owner_id = ?",
+        (ticket["number"], user_id),
+    ).fetchone()
+    connection.close()
+
+    if is_owner is None:
+        # The same words as for a missing ticket, so that nobody can find out
+        # which ticket numbers exist.
+        return {"error": f"Ticket {ticket['number']} was not found."}
+    return ticket
 
 
 # The model never sees the Python code above. It only sees this description,
