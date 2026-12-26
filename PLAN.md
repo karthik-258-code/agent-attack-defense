@@ -120,8 +120,8 @@ Times assume 1 to 2 hours a day. They are estimates.
 - [x] Milestone 1: Talk to an AI model
 - [x] Milestone 2: Answer from documents
 - [x] Milestone 3: Tools
-- [ ] Milestone 4: Attack it
-- [ ] Milestone 5: Defend it
+- [x] Milestone 4: Attack it
+- [x] Milestone 5: Defend it
 - [ ] Milestone 6: Train a detector
 - [ ] Milestone 7: Show it
 
