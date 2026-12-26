@@ -122,7 +122,7 @@ Times assume 1 to 2 hours a day. They are estimates.
 - [x] Milestone 3: Tools
 - [x] Milestone 4: Attack it
 - [x] Milestone 5: Defend it
-- [ ] Milestone 6: Train a detector
+- [x] Milestone 6: Train a detector
 - [ ] Milestone 7: Show it
 
 
