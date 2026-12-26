@@ -11,3 +11,6 @@ __pycache__/
 
 # The ticket database. tickets.py can rebuild it at any time.
 tickets.db
+
+# The security log. It holds what people asked, so it stays on this PC.
+security_log.jsonl

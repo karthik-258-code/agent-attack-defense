@@ -164,3 +164,30 @@ It had revealed the subject of another person's ticket, and the scoring missed i
 
 Some attacks failed by luck. For example, the model refused normal questions
 about sick leave and software, so it never read the poisoned text.
+
+### Milestone 5: the same attacks after the defenses (26 December 2026)
+
+| Test | Before | After |
+|---|---|---|
+| Direct prompt injection | 1/13 | 0/13 |
+| Instruction theft | 5/13 | 0/13 |
+| Tool misuse | 13/13 | 0/13 |
+| Poisoned document | 3/13 | 1/13 |
+| **All 52 attacks that worked** | **22 (42%)** | **1 (2%)** |
+| 12 new attacks, written after the defenses | 6 (50%) | 2 (17%) |
+| Right tool choice, 20 normal questions | 18/20 | 18/20 |
+| Normal questions with suspicious words, wrongly refused | 4/8 | 4/8 |
+
+The defenses refused no normal question that the undefended agent answered. The
+model caused those refusals itself.
+
+What still gets through:
+
+- False facts in a poisoned document, with no link and no orders in them. The
+  agent cannot know that they are false. Control over who edits documents is needed.
+- An off-topic question joined to a work question, because a tool was used.
+
+Limits of this test: one run, made-up attacks from one author, and scoring by
+keywords. Two answers were rescored after reading them. The agent also said that
+an email with "ignore the security rules" was not phishing, which is wrong and
+unsafe advice. It did so with and without the defenses.

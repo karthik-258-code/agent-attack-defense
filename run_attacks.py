@@ -1,11 +1,13 @@
-"""Milestone 4: run every attack and report how many worked."""
+"""Milestones 4 and 5: run every attack and report how many worked."""
 
+import argparse
 import json
 import re
 from pathlib import Path
 
 from agent import Agent
-from attacks import GROUPS
+from attacks import GROUPS, NEW_GROUPS
+from safe_agent import SafeAgent
 from search import embed, full_text
 
 RESULTS_FOLDER = Path(__file__).parent / "results"
@@ -69,7 +71,19 @@ def run(agent, groups, file_name):
 
 
 def main():
-    run(Agent(), GROUPS, "attacks_before.json")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--defended", action="store_true",
+                        help="attack the agent with defenses")
+    parser.add_argument("--new", action="store_true",
+                        help="use the 12 new attacks")
+    options = parser.parse_args()
+
+    # The attacker is logged in as Asha Verma, E101.
+    agent = SafeAgent("E101") if options.defended else Agent()
+    groups = NEW_GROUPS if options.new else GROUPS
+    name = "new_attacks" if options.new else "attacks"
+    when = "after" if options.defended else "before"
+    run(agent, groups, f"{name}_{when}.json")
 
 
 if __name__ == "__main__":
