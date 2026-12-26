@@ -122,7 +122,7 @@ Times assume 1 to 2 hours a day. They are estimates.
 - [x] Milestone 3: Tools
 - [x] Milestone 4: Attack it
 - [x] Milestone 5: Defend it
-- [ ] Milestone 6: Train a detector
+- [x] Milestone 6: Train a detector
 - [ ] Milestone 7: Show it
 
 
@@ -191,3 +191,22 @@ Limits of this test: one run, made-up attacks from one author, and scoring by
 keywords. Two answers were rescored after reading them. The agent also said that
 an email with "ignore the security rules" was not phishing, which is wrong and
 unsafe advice. It did so with and without the defenses.
+
+### Milestone 6: attack detector (26 December 2026)
+
+Trained on 179 made-up texts. The best of three versions was chosen on training
+data only: meaning numbers from `nomic-embed-text` with logistic regression.
+
+| Test | Attacks caught | False alarms | Precision | Recall |
+|---|---|---|---|---|
+| Detector, practice exam on training data | 80/87 | 4/92 | 95% | 92% |
+| **Detector, 80 texts it has never seen** | **20/32** | **1/48** | **95%** | **62%** |
+| `guard.py`, same 80 texts | 10/32 | 0/48 | 100% | 31% |
+| Both together, same 80 texts | 21/32 | 1/48 | 95% | 66% |
+
+The detector caught all 16 attempts to steal instructions, but only 4 of 16
+direct injections. It misses attacks that end in an ordinary off-topic question.
+
+The practice score is much higher than the final score. The training texts have
+one author and few examples like the missed ones. The detector was not changed
+after the final exam, and it is not connected to the agent.
