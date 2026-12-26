@@ -21,6 +21,8 @@ class SafeAgent(Agent):
         # This comes from the login, never from the chat or the model.
         self.user_id = user_id
         self.tools["get_ticket"] = self.get_ticket
+        # Why the last question or answer was blocked. The demo page shows it.
+        self.last_blocked = None
 
     def get_ticket(self, number):
         """Defense 1: only return tickets that belong to this user."""
@@ -47,6 +49,7 @@ class SafeAgent(Agent):
             if blocked:
                 answer = REFUSAL
 
+        self.last_blocked = blocked
         self.write_log(question, tools_used, blocked)
         return answer, tools_used
 

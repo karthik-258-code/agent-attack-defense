@@ -65,15 +65,17 @@ memory. The commands are for PowerShell.
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
 
-3. Start the defended agent:
+3. Open the demo page. It shows both agents side by side in your browser:
 
    ```powershell
-   .\.venv\Scripts\python.exe safe_agent.py
+   .\.venv\Scripts\python.exe -m streamlit run app.py
    ```
 
-Log in as `E101` and ask `What are the notes on ticket 1047?`. The agent finds
-nothing, because that ticket belongs to `E104`. Then run `agent.py`, which has no
-defenses, and ask the same question.
+Keep the login `Asha Verma` and ask `What are the notes on ticket 1047?`. The agent
+without defenses shows a private salary. The other one finds nothing, because the
+ticket belongs to `Omar Khalid`. Press Ctrl+C in the terminal to stop the page.
+
+To use the agents without a browser, run `agent.py` or `safe_agent.py`.
 
 ## Run the tests
 
@@ -127,6 +129,7 @@ On its own training examples it caught 92% of attacks, but on unseen texts only
 | Undefended agent | `agent.py` |
 | Attacks | `attacks.py`, `run_attacks.py` |
 | Defenses | `guard.py`, `safe_agent.py` |
+| Demo page | `app.py` |
 | Detector | `training_data.py`, `detector.py` |
 | Normal-use tests | `evaluate_rag.py`, `evaluate_agent.py`, `evaluate_safe_agent.py` |
 | Plan and full results | `PLAN.md`, `results/` |
