@@ -132,6 +132,7 @@ On its own training examples it caught 92% of attacks, but on unseen texts only
 | Demo page | `app.py` |
 | Detector | `training_data.py`, `detector.py` |
 | Normal-use tests | `evaluate_rag.py`, `evaluate_agent.py`, `evaluate_safe_agent.py` |
+| Security report | `SECURITY_REPORT.md` |
 | Plan and full results | `PLAN.md`, `results/` |
 
 ## Safety
